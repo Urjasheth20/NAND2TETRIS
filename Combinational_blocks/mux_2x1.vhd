@@ -1,16 +1,16 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity Mux is
+entity mux_2x1 is
     port (
         IN1     : in  STD_LOGIC;
         IN2     : in  STD_LOGIC;
         SEL     : in  STD_LOGIC;
         OUT_MUX : out STD_LOGIC
     );
-end entity Mux;
+end entity mux_2x1;
 
-architecture Structural of Mux is
+architecture Structural of mux_2x1 is
 
     signal not_out1 : STD_LOGIC;
     signal and_out1 : STD_LOGIC;

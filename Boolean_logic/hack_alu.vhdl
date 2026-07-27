@@ -112,8 +112,8 @@ begin
 
     FUNCTION_MUX : entity work.MUX16
         port map (
-            IN1     => AND_RESULT,
-            IN2     => ADD_RESULT,
+            I0     => AND_RESULT,
+            I1     => ADD_RESULT,
             SEL     => F,
             OUT_MUX => F_RESULT
         );
