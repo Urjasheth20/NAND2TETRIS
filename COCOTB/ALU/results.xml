@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1786206721" />
+    <testcase name="test_hack_alu_operations" classname="test_hack_alu" file="/mnt/c/NAND2TETRIS_CODE/COCOTB/ALU/test_hack_alu.py" lineno="17" time="0.0012576580047607422" sim_time_ns="1.0" ratio_time="795.1287203791469" />
+  </testsuite>
+</testsuites>
