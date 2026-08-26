@@ -17,6 +17,7 @@ architecture Structural of PC is
     signal PC_OUT   : STD_LOGIC_VECTOR(15 downto 0);
     signal PC_INC   : STD_LOGIC_VECTOR(15 downto 0);
     signal MUX_OUT  : STD_LOGIC_VECTOR(15 downto 0);
+
     signal SEL      : STD_LOGIC_VECTOR(1 downto 0);
 
     signal LOAD_BAR : STD_LOGIC;
@@ -24,39 +25,51 @@ architecture Structural of PC is
 
 begin
 
-    S1_OR : entity work.OrGate
-        port map (
-            IN1  => RESET,
-            IN2  => LOAD,
-            OUT1 => SEL(1)
-        );
-
+    ----------------------------------------------------------------
+    -- LOAD_BAR = NOT LOAD
+    ----------------------------------------------------------------
     LOAD_NOT : entity work.NotGate
         port map (
-            IN1  => LOAD,
-            OUT1 => LOAD_BAR
+            A       => LOAD,
+            OUT_NOT => LOAD_BAR
         );
 
+    ----------------------------------------------------------------
+    -- INC_LOAD = INC AND NOT(LOAD)
+    --
+    -- Increment is allowed only when LOAD = 0.
+    ----------------------------------------------------------------
     INC_AND : entity work.AndGate
         port map (
-            IN1  => INC,
-            IN2  => LOAD_BAR,
-            OUT1 => INC_LOAD
+            A       => INC,
+            B       => LOAD_BAR,
+            OUT_AND => INC_LOAD
         );
 
-    S0_OR : entity work.OrGate
-        port map (
-            IN1  => RESET,
-            IN2  => INC_LOAD,
-            OUT1 => SEL(0)
-        );
+    ----------------------------------------------------------------
+    -- MUX select:
+    --
+    -- RESET = 1       -> SEL = 11 -> I3 = 0
+    -- LOAD  = 1       -> SEL = 10 -> I2 = IN_PC
+    -- INC   = 1       -> SEL = 01 -> I1 = PC + 1
+    -- otherwise       -> SEL = 00 -> I0 = PC
+    ----------------------------------------------------------------
 
+    SEL(1) <= RESET OR LOAD;
+    SEL(0) <= RESET OR INC_LOAD;
+
+    ----------------------------------------------------------------
+    -- PC + 1
+    ----------------------------------------------------------------
     INC_16 : entity work.Inc16
         port map (
             IN1  => PC_OUT,
             OUT1 => PC_INC
         );
 
+    ----------------------------------------------------------------
+    -- Select next PC value
+    ----------------------------------------------------------------
     PC_MUX : entity work.MUX_4X1
         port map (
             I0      => PC_OUT,
@@ -67,6 +80,12 @@ begin
             OUT_MUX => MUX_OUT
         );
 
+    ----------------------------------------------------------------
+    -- PC register
+    --
+    -- The MUX already decides whether PC holds, increments,
+    -- loads, or resets, so the register can always load.
+    ----------------------------------------------------------------
     PC_REG : entity work.bit_16_reg
         port map (
             D_IN  => MUX_OUT,
@@ -75,6 +94,9 @@ begin
             D_OUT => PC_OUT
         );
 
+    ----------------------------------------------------------------
+    -- Output
+    ----------------------------------------------------------------
     OUT_PC <= PC_OUT;
 
 end architecture Structural;

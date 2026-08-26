@@ -13,7 +13,7 @@ entity Dmux4Way is
     );
 end entity Dmux4Way;
 
-architecture Behavioral of Dmux4Way is
+architecture Structural of Dmux4Way is
 
     signal D1_OUT1 : STD_LOGIC;
     signal D1_OUT2 : STD_LOGIC;
