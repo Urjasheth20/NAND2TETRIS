@@ -4,9 +4,6 @@ class Parser:
         self.file = open(filename, "r")
         self.current_command = None
 
-    def has_more_commands(self):
-        return True
-
     def advance(self):
         while True:
             line = self.file.readline()
@@ -15,7 +12,6 @@ class Parser:
                 self.current_command = None
                 return
 
-            # Remove comments and whitespace
             line = line.split("//")[0].strip()
 
             if line:

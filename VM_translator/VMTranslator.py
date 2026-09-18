@@ -22,13 +22,45 @@ def main():
 
         command_type = parser.command_type()
 
+        # -------------------------
+        # PUSH
+        # -------------------------
+
         if command_type == "C_PUSH":
 
             segment = parser.arg1()
             index = parser.arg2()
 
-            if segment == "constant":
-                writer.write_push_constant(index)
+            writer.write_push_pop(
+                "C_PUSH",
+                segment,
+                index
+            )
+
+        # -------------------------
+        # POP
+        # -------------------------
+
+        elif command_type == "C_POP":
+
+            segment = parser.arg1()
+            index = parser.arg2()
+
+            writer.write_push_pop(
+                "C_POP",
+                segment,
+                index
+            )
+
+        # -------------------------
+        # ARITHMETIC
+        # -------------------------
+
+        elif command_type == "C_ARITHMETIC":
+
+            command = parser.arg1()
+
+            writer.write_arithmetic(command)
 
     parser.close()
     writer.close()
