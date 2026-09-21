@@ -1,4 +1,5 @@
 import sys
+import os
 
 from Parser import Parser
 from CodeWriter import CodeWriter
@@ -13,6 +14,9 @@ def main():
     parser = Parser(input_file)
     writer = CodeWriter(output_file)
 
+    file_name = os.path.basename(input_file).replace(".vm", "")
+    writer.set_file_name(file_name)
+
     while True:
 
         parser.advance()
@@ -21,10 +25,6 @@ def main():
             break
 
         command_type = parser.command_type()
-
-        # -------------------------
-        # PUSH
-        # -------------------------
 
         if command_type == "C_PUSH":
 
@@ -37,10 +37,6 @@ def main():
                 index
             )
 
-        # -------------------------
-        # POP
-        # -------------------------
-
         elif command_type == "C_POP":
 
             segment = parser.arg1()
@@ -52,15 +48,53 @@ def main():
                 index
             )
 
-        # -------------------------
-        # ARITHMETIC
-        # -------------------------
-
         elif command_type == "C_ARITHMETIC":
 
             command = parser.arg1()
 
             writer.write_arithmetic(command)
+
+        elif command_type == "C_LABEL":
+
+            label = parser.arg1()
+
+            writer.write_label(label)
+
+        elif command_type == "C_GOTO":
+
+            label = parser.arg1()
+
+            writer.write_goto(label)
+
+        elif command_type == "C_IF":
+
+            label = parser.arg1()
+
+            writer.write_if(label)
+
+        elif command_type == "C_FUNCTION":
+
+            function_name = parser.arg1()
+            nlocals = parser.arg2()
+
+            writer.write_function(
+                function_name,
+                nlocals
+            )
+
+        elif command_type == "C_CALL":
+
+            function_name = parser.arg1()
+            nargs = parser.arg2()
+
+            writer.write_call(
+                function_name,
+                nargs
+            )
+
+        elif command_type == "C_RETURN":
+
+            writer.write_return()
 
     parser.close()
     writer.close()
