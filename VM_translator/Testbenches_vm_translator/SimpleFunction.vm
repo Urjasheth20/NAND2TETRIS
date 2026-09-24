@@ -1,0 +1,14 @@
+function Sys.init 0
+push constant 10
+push constant 20
+call SimpleFunction.test 2
+
+label END
+goto END
+
+
+function SimpleFunction.test 0
+push argument 0
+push argument 1
+add
+return
