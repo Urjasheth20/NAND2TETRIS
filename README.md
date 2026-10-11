@@ -81,23 +81,58 @@ HDL testbenches allow hardware behaviour to be evaluated through simulation, whi
 
 ## 5. Software Components
 
-### 5.1 Assembly
+## 5. Software Components
+
+The software components explore the translation layers that connect high-level program representations to machine-level instructions. These implementations complement the hardware modules by demonstrating how programs are represented, translated, and prepared for execution on a target computer architecture.
+
+### 5.1 Assembly and Assembler
 
 **Directory:** `assembly/`
 
-Assembly language represents processor operations using symbolic instructions. It provides a lower-level view of program execution and the operations supported by an instruction set.
+This section focuses on assembly language and the translation of symbolic instructions into machine-level binary representations. It explores how assembly programs describe computational operations, memory access, and program control flow.
 
-The purpose of this section is to connect program instructions with the operations performed by the underlying hardware. Studying assembly provides insight into how computational tasks, memory operations, and program control flow are represented at a level closer to processor execution.
+The assembler processes assembly instructions, resolves symbols and labels, and translates instructions into their corresponding binary encodings according to the target instruction set.
+
+Typical components of an assembler include:
+
+- **Parser:** Reads assembly source code and identifies instructions, symbols, and operands.
+- **Symbol Table:** Stores labels and their corresponding instruction addresses, enabling symbolic references to be resolved.
+- **Code Generation:** Converts assembly instructions into their corresponding machine-code representations.
+- **Assembler Driver:** Coordinates parsing, symbol resolution, and machine-code generation to produce the final output.
+
+These components illustrate how human-readable assembly instructions are converted into binary instructions that can be interpreted by a processor.
 
 ### 5.2 Virtual Machine Translator
 
 **Directory:** `VM_translator/`
 
-A virtual machine translator converts commands from an intermediate instruction representation into lower-level instructions, such as assembly instructions.
+The virtual machine translator converts VM commands into lower-level assembly instructions. It demonstrates how an intermediate instruction set can provide an abstraction between program logic and the target machine architecture.
 
-The purpose of this section is to understand how an abstract computational model is translated into instructions that can be handled by a target execution environment. It demonstrates the relationship between an intermediate representation and lower-level program operations.
+The translator is organized around parsing VM commands, identifying their operation types, and generating the corresponding assembly code.
 
-This component complements the hardware work by exploring the software transformations that occur above the machine-level instruction interface.
+Its main responsibilities include:
+
+- **VM Parsing:** Reads VM source files and identifies commands, command types, and their arguments.
+- **Arithmetic and Logical Translation:** Converts operations such as addition, subtraction, Boolean operations, and comparisons into assembly instructions.
+- **Memory Access Translation:** Implements stack operations and transfers between the stack and memory segments, including `local`, `argument`, `this`, `that`, `temp`, `pointer`, and `static`, where supported.
+- **Program Flow Translation:** Handles labels, conditional and unconditional branching, and the generation of assembly control-flow instructions.
+- **Code Generation:** Produces the assembly representation of each VM command and combines the generated instructions into an output program.
+- **Translation Driver:** Processes the input VM file or files and coordinates parsing and code generation.
+
+Depending on the implemented stage, the translator may also support function calls, function declarations, return handling, and bootstrap code.
+
+This section demonstrates how a stack-based virtual machine instruction set is translated into assembly, connecting higher-level computational abstractions to the underlying machine instruction interface.
+
+### 5.3 Software Translation Workflow
+
+The software components follow a translation pipeline in which each stage converts a program into a representation closer to direct machine execution.
+
+1. **Assembly source:** Symbolic instructions describe the operations to be performed.
+2. **Assembler:** Resolves symbols and converts assembly instructions into binary machine code.
+3. **VM source:** Intermediate commands describe arithmetic, memory access, and control flow.
+4. **VM translator:** Converts VM commands into assembly instructions for the target platform.
+
+Together, these components provide insight into the relationship between programming abstractions, instruction translation, and processor execution.
 
 ## 6. Repository Structure
 
