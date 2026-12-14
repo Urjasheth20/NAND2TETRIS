@@ -1,62 +1,37 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity D_FLIP_FLOP is
+library UNISIM;
+use UNISIM.VComponents.all;
+
+entity D_FF is
     Port (
         D    : in  STD_LOGIC;
         CLK  : in  STD_LOGIC;
         Q    : out STD_LOGIC;
         Qbar : out STD_LOGIC
     );
-end D_FLIP_FLOP;
+end D_FF;
 
-architecture Structural of D_FLIP_FLOP is
+architecture Structural of D_FF is
 
-    component D_LATCHG
-        Port (
-            D    : in  STD_LOGIC;
-            CLK  : in  STD_LOGIC;
-            Q    : out STD_LOGIC;
-            Qbar : out STD_LOGIC
-        );
-    end component;
-
-    component NotGate
-        Port (
-            A       : in  STD_LOGIC;
-            OUT_NOT : out STD_LOGIC
-        );
-    end component;
-
-    signal CLK_BAR      : STD_LOGIC;
-    signal MASTER_Q     : STD_LOGIC;
-    signal MASTER_QBAR  : STD_LOGIC;
+    signal q_int : STD_LOGIC;
 
 begin
 
-    -- Invert the clock
-    NOT1 : NotGate
-    port map(
-        A       => CLK,
-        OUT_NOT => CLK_BAR
-    );
+    FF1 : FDRE
+        generic map (
+            INIT => '0'
+        )
+        port map (
+            Q  => q_int,
+            C  => CLK,
+            CE => '1',
+            R  => '0',
+            D  => D
+        );
 
-    -- Master D Latch (Active when CLK = 0)
-    MASTER : D_LATCHG
-    port map(
-        D    => D,
-        CLK  => CLK_BAR,
-        Q    => MASTER_Q,
-        Qbar => MASTER_QBAR
-    );
-
-    -- Slave D Latch (Active when CLK = 1)
-    SLAVE : D_LATCHG
-    port map(
-        D    => MASTER_Q,
-        CLK  => CLK,
-        Q    => Q,
-        Qbar => Qbar
-    );
+    Q    <= q_int;
+    Qbar <= not q_int;
 
 end Structural;
