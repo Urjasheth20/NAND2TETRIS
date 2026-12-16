@@ -21,13 +21,14 @@ end Hack_Top;
 architecture Structural of Hack_Top is
 
   
-    component clk_wiz_0
-        port (
-            clk_in1  : in  STD_LOGIC;
-            clk_out1 : out STD_LOGIC;
-            locked   : out STD_LOGIC
-        );
-    end component;
+component clk_wiz_0
+    port (
+        clk_in1  : in  STD_LOGIC;
+        clk_out1 : out STD_LOGIC;
+        clk_out2 : out STD_LOGIC;
+        locked   : out STD_LOGIC
+    );
+end component;
 
     -- Must match the clk_out1 frequency chosen in the wizard.
     constant CLK_HZ       : integer := 25_000_000;
@@ -89,17 +90,18 @@ constant ROM : ROM_TYPE := (
 begin
 
 
-    CLK_GEN : clk_wiz_0
-        port map (
-            clk_in1  => CLK100MHZ,
-            clk_out1 => clk_sys,
-            locked   => pll_locked
-        );
+CLK_GEN : clk_wiz_0
+    port map (
+        clk_in1  => CLK100MHZ,
+        clk_out1 => clk_sys,
+        clk_out2 => CPU_CLK_RAW,
+        locked   => pll_locked
+    );
 
     -- Hold the design in reset until the PLL is stable
     RESET <= (not CPU_RESETN) or (not pll_locked);
 
-    CPU_CLK_RAW <= not clk_sys;
+
 
     CPU_CLOCK_BUFFER : BUFGCE
         generic map (
@@ -220,7 +222,7 @@ begin
                     and RESET = '0')
               else '0';
 
-    RAM1 : entity work.RAM_16k_x16
+    RAM1 : entity work.bram_16k_x16
         port map (
             CLK  => clk_sys,
             WE   => RAM_WE,
